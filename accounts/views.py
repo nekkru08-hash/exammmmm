@@ -5,6 +5,9 @@ import secrets
 from .models import User
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth.decorators import login_required
+from .forms import ProfileForm
+
 
 
 
@@ -114,3 +117,27 @@ def logout_view(request):
     if request.method == 'POST':
         logout(request)
     return redirect('home')
+# --------------------------------------
+# ---------- Профиль ----------
+@login_required
+def profile(request):
+    # просто показываем данные того, кто вошёл
+    return render(request, 'accounts/profile.html')
+
+
+# ---------- Редактировать профиль ----------
+@login_required
+def profile_edit(request):
+    # 1. если нажали «Сохранить»
+    if request.method == 'POST':
+        # 2. форма с введёнными данными и файлом, меняем того, кто вошёл
+        form = ProfileForm(request.POST, request.FILES, instance=request.user)
+        # 3. всё верно (и clean_phone прошёл) — сохраняем
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+    # 4. просто открыли — форма со старыми данными
+    else:
+        form = ProfileForm(instance=request.user)
+
+    return render(request, 'accounts/profile_edit.html', {'form': form})

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Профиль</h1>
+  {% if user.avatar %}
+    <img src="{{ user.avatar.url }}" width="120" alt="аватар">
+  {% endif %}
+  <p>Логин: {{ user.username }}</p>
+  <p>Почта: {{ user.email }}</p>
+  <p>Имя: {{ user.first_name }} {{ user.last_name }}</p>
+  <p>Телефон: {{ user.phone|default:"не указан" }}</p>
+  <p>Роль: {{ user.get_role_display }}</p>
+  <p>О себе: {{ user.bio|default:"—" }}</p>
+  <a href="{% url 'profile-edit' %}">Редактировать</a>
+{% endblock %}
