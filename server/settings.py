@@ -25,6 +25,8 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 GMAIL_USER = os.getenv('GMAIL_USER')
 APP_PASSWORD = os.getenv('APP_PASSWORD')
 
+AUTH_USER_MODEL = 'accounts.User'
+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -130,6 +132,8 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 
 MEDIA_URL  = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media/'
+
+
 
 LOGIN_URL = 'login'
 
