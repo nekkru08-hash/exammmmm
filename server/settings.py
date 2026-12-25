@@ -23,6 +23,7 @@ load_dotenv( BASE_DIR / '.env' )
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv('SECRET_KEY')
 GMAIL_USER = os.getenv('GMAIL_USER')
+AUTHENTICATION_BACKENDS = ['accounts.backends.EmailOrUsername']
 APP_PASSWORD = os.getenv('APP_PASSWORD')
 
 AUTH_USER_MODEL = 'accounts.User'

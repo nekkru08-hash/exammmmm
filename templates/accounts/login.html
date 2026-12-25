@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Вход</h1>
+  {% if error %}<p>{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <p>Почта или логин: <input name="login" required></p>
+    <p>Пароль: <input type="password" name="password" required></p>
+    <button>Войти</button>
+  </form>
+  <p>Нет аккаунта? <a href="{% url 'register' %}">Регистрация</a></p>
+{% endblock %}

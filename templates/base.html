@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AcademyOS{% endblock %}</title>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'home' %}">AcademyOS</a>
+
+    {% if user.is_authenticated %}
+      <span>Привет, {{ user.username }} ({{ user.get_role_display }})</span>
+      <a href="/admin/">Админка</a>
+      <form method="post" action="{% url 'logout' %}" style="display:inline">
+        {% csrf_token %}
+        <button>Выход</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Вход</a>
+      <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+  </nav>
+  <hr>
+
+  {% block content %}{% endblock %}
+</body>
+</html>
