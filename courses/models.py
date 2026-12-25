@@ -1,5 +1,6 @@
 from django.db import models
 from django.conf import settings
+from django.db.models import Sum
 
 
 
@@ -34,6 +35,13 @@ class StudyGroup(models.Model):
     def __str__(self):
         return f'{self.course.title}--{self.name}'  
 
+    def student_count(self):
+        return self.enrollments.filter(status = 'studying')
+
+    def places_left(self):
+        return self.max_students - self.student_count()
+
+
 class Enrollment(models.Model):   
     STATUS_CHOISE = [
         ('pending','Заявка'),
@@ -51,7 +59,22 @@ class Enrollment(models.Model):
 
     def __str__(self):
         return f'{self.student.username}-- {self.course.title}'
-    
 
-    
-    
+    def paid_total(self):
+        result = self.payments.aggregate(total = Sum('amount'))
+        return result['total'] or 0
+        
+    def debt(self):
+        return self.course.full_price() - self.paid_total()
+
+
+class Payment(models.Model):
+    enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE, related_name='payments')
+    amount = models.PositiveIntegerField()
+    paid_at = models.DateField()
+    note = models.CharField(max_length=200, blank=True)
+
+
+    def __str__(self):
+        return f'{self.enrollment}--{self.amount}--{self.paid_at}'
+        

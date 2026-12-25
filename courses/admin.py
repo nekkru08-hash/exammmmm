@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Course, StudyGroup, Enrollment
+from .models import Course, StudyGroup, Enrollment, Payment
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
@@ -18,4 +18,10 @@ class StudyGroupAdmin(admin.ModelAdmin):
 class EnrollmentAdmin(admin.ModelAdmin):
     list_display = ['student', 'course','group', 'status']
     list_filter = ['status', 'course']
+
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = ['enrollment', 'amount', 'paid_at']
+    list_filter = ['paid_at']
 
