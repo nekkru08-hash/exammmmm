@@ -18,3 +18,16 @@ class User(AbstractUser):
         return f'{self.email}--{self.phone}--{self.role}'
 
 
+class EmailCode(models.Model):
+    PURPOSE_CHOISE = [
+        ('verify', 'Подтверждение почты'),
+        ('reset', 'Сброс пароля'),
+    ]
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='codes')
+    code = models.CharField(max_length=6)
+    created_at = models.DateTimeField(auto_now_add=True)
+    purpose = models.CharField(max_length=10, choices=PURPOSE_CHOISE)
+     
+    def __str__(self):
+        return f'{self.user.email} -- {self.code}'
+
