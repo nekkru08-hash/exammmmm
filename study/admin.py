@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Lesson, Assigment
+from .models import Lesson, Assignment, Submission, Attendance, Task
 
 
 
@@ -10,7 +10,22 @@ class LessonAdmin(admin.ModelAdmin):
 
 
 
-@admin.register(Assigment)
-class AssigmentAdmin(admin.ModelAdmin):
+@admin.register(Assignment)
+class AssignmentAdmin(admin.ModelAdmin):
     list_display = ['lesson','title','deadline','max_score']
-    list_filter = ['deadline','max_score',]
+    list_filter = ['deadline']
+
+
+@admin.register(Submission)
+class SubmissionAdmin(admin.ModelAdmin):
+    list_display = ['assignment', 'student', 'file', 'status', 'score']
+    list_filter = ['status']
+
+@admin.register(Attendance)
+class AttendanceAdmin(admin.ModelAdmin):
+    list_display = ['lesson', 'student', 'status']
+
+@admin.register(Task)
+class TaskAdmin(admin.ModelAdmin):
+    list_display = ['owner', 'title', 'date','priorety','is_done']
+    list_filter = ['priorety']
