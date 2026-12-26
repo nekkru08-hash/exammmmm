@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Курсы AcademyOS</h1>
+  {% if user.is_authenticated and user.role == 'admin' or user.is_superuser %}
+    <p><a href="{% url 'course-create' %}">+ Добавить курс</a></p>
+  {% endif %}
+
+  {% for course in courses %}
+    <div>
+      <h3>{{ course.title }}</h3>
+      <p>{{ course.price }} сомони/мес · {{ course.months }} мес · всего {{ course.full_price }}</p>
+      {% if not course.is_open %}<p>НАБОР ЗАКРЫТ</p>{% endif %}
+      {% if user.role == 'admin' or user.is_superuser %}
+        <a href="{% url 'course-update' course.pk %}">Изменить</a>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p>Курсов пока нет</p>
+  {% endfor %}
+{% endblock %}

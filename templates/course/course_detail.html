@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if course.image %}<img src="{{ course.image.url }}" width="300" alt="{{ course.title }}">{% endif %}
+  <h1>{{ course.title }}</h1>
+  {% if not course.is_open %}<p>НАБОР ЗАКРЫТ</p>{% endif %}
+
+  <p>{{ course.description }}</p>
+  <p>{{ course.price }} сомони/мес · {{ course.months }} мес · всего {{ course.full_price }} сомони</p>
+  <p>Просмотров: {{ course.views }}</p>
+  <p>Выпускников: {{ graduates_count }} · Средний балл: {{ avg_score|default:"—" }}</p>
+
+  <h2>Программа</h2>
+  <p>{{ course.program|linebreaksbr }}</p>
+
+  <h2>Группы</h2>
+  {% for group in groups %}
+    <p>
+      {{ group.name }} · {{ group.teacher.username }} · {{ group.days }} {{ group.time }} · каб. {{ group.room }}
+      · мест: {{ group.places_left }} из {{ group.max_students }}
+      {% if group.places_left == 0 %}— МЕСТ НЕТ{% endif %}
+    </p>
+  {% empty %}
+    <p>Групп пока нет</p>
+  {% endfor %}
+
+  {% if user.role == 'admin' or user.is_superuser %}
+    <hr>
+    <a href="{% url 'course-update' course.pk %}">Изменить</a>
+    <a href="{% url 'course-delete' course.pk %}">Удалить</a>
+    <form method="post" action="{% url 'course-open' course.pk %}" style="display:inline">
+      {% csrf_token %}
+      <button>{% if course.is_open %}Закрыть набор{% else %}Открыть набор{% endif %}</button>
+    </form>
+  {% endif %}
+{% endblock %}
